@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajarn Matt – เรียนภาษาอังกฤษกับครูชาวอังกฤษที่อ่านไทยได้</title>
+  <meta name="description" content="เรียนภาษาอังกฤษสำหรับการทำงานและชีวิตประจำวัน กับอาจารย์ชาวอังกฤษที่เข้าใจคนไทยอย่างแท้จริง" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy:   #1a2e4a;
+      --gold:   #c9993a;
+      --cream:  #fdf8f2;
+      --light:  #f0ebe3;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Noto Sans Thai', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    /* Thai text gets Noto Sans Thai */
+    .thai { font-family: 'Noto Sans Thai', sans-serif; }
+
+    h1, h2, h3 { font-family: 'Playfair Display', 'Noto Sans Thai', serif; }
+
+    /* ── NAV ── */
+    .navbar {
+      background: var(--navy);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold) !important;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    .navbar-brand span {
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-weight: 400;
+      display: block;
+      line-height: 1;
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.85) !important;
+      font-size: 0.95rem;
+    }
+    .nav-link:hover { color: var(--gold) !important; }
+    .btn-nav {
+      background: var(--gold);
+      color: #fff !important;
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-nav:hover { background: #b8872e; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 55%, #243d5e 100%);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: rgba(201,153,58,0.12);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,153,58,0.2);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      padding: 0.3rem 1rem;
+      font-size: 0.85rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero .subtitle {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+    .hero-photo {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      border: 4px solid var(--gold);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      background: #2a3f5c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-photo-placeholder {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      border: 4px solid var(--gold);
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #2a3f5c, #1a2e4a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+    }
+    .hero-photo-placeholder i { font-size: 4rem; margin-bottom: 0.5rem; opacity: 0.4; }
+
+    .btn-primary-custom {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Noto Sans Thai', sans-serif;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary-custom:hover { background: #b8872e; transform: translateY(-1px); color: #fff; }
+
+    .btn-outline-custom {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .btn-outline-custom:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--light);
+      border-bottom: 1px solid #e5ddd0;
+      padding: 1rem 0;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+    .trust-item i { color: var(--gold); font-size: 1.1rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 0; }
+    .section-label {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-family: 'Noto Sans Thai', sans-serif;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    /* ── WHY ME ── */
+    .why-bg { background: #fff; }
+    .why-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 2rem;
+      height: 100%;
+      border: 1px solid #e5ddd0;
+      transition: box-shadow 0.2s;
+    }
+    .why-card:hover { box-shadow: 0 8px 24px rgba(26,46,74,0.08); }
+    .why-icon {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .why-card h5 {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .why-card p {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── ABOUT ── */
+    .about-bg { background: var(--cream); }
+    .about-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #e5ddd0, #d4c9b8);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .about-img-wrap i { font-size: 3rem; opacity: 0.4; }
+    .flag-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 50px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.82rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+      margin-bottom: 1rem;
+    }
+    .stat-row { display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .stat { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── SERVICES ── */
+    .services-bg { background: var(--navy); }
+    .services-bg .section-label { color: var(--gold); }
+    .services-bg .section-title { color: #fff; }
+    .services-bg .section-sub { color: rgba(255,255,255,0.6); }
+    .service-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 2rem;
+      height: 100%;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: rgba(255,255,255,0.1); }
+    .service-card .icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .service-card h5 {
+      font-family: 'Noto Sans Thai', sans-serif;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-family: 'Noto Sans Thai', sans-serif;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .price-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 50px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-bg { background: #fff; }
+    .testi-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 2rem;
+      border: 1px solid #e5ddd0;
+      height: 100%;
+    }
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .testi-text {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+    .testi-name {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.85rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .testi-role {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA ── */
+    .cta-bg {
+      background: linear-gradient(135deg, var(--gold), #b8872e);
+      color: #fff;
+    }
+    .cta-bg h2 { color: #fff; }
+    .cta-sub {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    .btn-cta-white {
+      background: #fff;
+      color: var(--navy);
+      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      font-family: 'Noto Sans Thai', sans-serif;
+      border: none;
+      font-size: 1rem;
+      transition: transform 0.15s;
+    }
+    .btn-cta-white:hover { transform: translateY(-2px); color: var(--navy); }
+    .line-btn {
+      background: #06C755;
+      color: #fff;
+      border-radius: 50px;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      font-family: 'Noto Sans Thai', sans-serif;
+      border: none;
+      font-size: 1rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: transform 0.15s;
+    }
+    .line-btn:hover { background: #05b34c; transform: translateY(-2px); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111d2b;
+      color: rgba(255,255,255,0.5);
+      padding: 2rem 0;
+      font-size: 0.85rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 767px) {
+      .hero { padding: 3rem 0; }
+      .hero-photo-placeholder { max-width: 240px; margin: 2rem auto 0; }
+      .stat-row { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        Ajarn Matt
+        <span>เรียนภาษาอังกฤษกับครูชาวอังกฤษ</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 gap-1 mt-2 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">เกี่ยวกับฉัน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">วิธีเรียน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">คอร์สเรียน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">รีวิว</a></li>
+          <li class="nav-item">
+            <a class="nav-link btn-nav ms-lg-2" href="#contact">ติดต่อเลย</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-tag thai">🇬🇧 อาจารย์ชาวอังกฤษที่อ่าน-เขียนภาษาไทยได้</div>
+          <h1>เรียนอังกฤษให้ <span>เก่งจริง</span><br/>กับ Ajarn Matt</h1>
+          <p class="subtitle">เรียนออนไลน์แบบตัวต่อตัวกับอาจารย์ชาวอังกฤษ ผ่าน Zoom สะดวก ยืดหยุ่น เรียนจากที่บ้านได้เลย</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-primary-custom thai">เริ่มเรียนเลย →</a>
+            <a href="#about" class="btn btn-outline-custom thai">รู้จักอาจารย์แมตต์</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-flex justify-content-center">
+          <div class="hero-photo-placeholder">
+            <i class="bi bi-person-circle"></i>
+            <span>ใส่รูปของคุณที่นี่</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="row g-3 justify-content-center text-center">
+        <div class="col-6 col-md-3">
+          <div class="trust-item justify-content-center">
+            <i class="bi bi-camera-video-fill"></i>
+            <span class="thai">เรียนออนไลน์ 100%</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-item justify-content-center">
+            <i class="bi bi-globe"></i>
+            <span class="thai">เรียนได้ทุกที่ในไทย</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-item justify-content-center">
+            <i class="bi bi-clock-fill"></i>
+            <span class="thai">ยืดหยุ่นเรื่องเวลา</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-item justify-content-center">
+            <i class="bi bi-translate"></i>
+            <span class="thai">อ่าน-เขียนภาษาไทยได้</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY AJARN MATT -->
+  <section class="why-bg" id="why">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">ทำไมต้องเรียนกับอาจารย์แมตต์?</div>
+        <h2 class="section-title">ต่างจากครูฝรั่งคนอื่น</h2>
+        <p class="section-sub mx-auto thai">อาจารย์แมตต์เข้าใจปัญหาของคนไทยที่เรียนภาษาอังกฤษ เพราะอ่านและเขียนภาษาไทยได้จริง</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi bi-translate"></i></div>
+            <h5>เข้าใจภาษาไทย</h5>
+            <p>อาจารย์อ่านและเขียนภาษาไทยได้ จึงเข้าใจปัญหาของคนไทยในการเรียนอังกฤษได้ตรงจุด</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi bi-house-heart-fill"></i></div>
+            <h5>เรียนจากที่บ้านได้เลย</h5>
+            <p>ไม่ต้องเดินทาง ไม่ต้องติดรถ เรียนออนไลน์ผ่าน Zoom สบายๆ จากที่ไหนก็ได้ในประเทศไทย</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi bi-calendar2-check-fill"></i></div>
+            <h5>ยืดหยุ่นเรื่องเวลา</h5>
+            <p>จองคลาสล่วงหน้าและเลือกเวลาที่สะดวกได้เอง เหมาะสำหรับคนทำงานที่มีตารางไม่แน่นอน</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon"><i class="bi bi-person-check-fill"></i></div>
+            <h5>สอนตัวต่อตัว 100%</h5>
+            <p>ทุกคลาสสอน 1 ต่อ 1 เฉพาะคุณ ปรับเนื้อหาและความเร็วให้เหมาะกับเป้าหมายของคุณโดยเฉพาะ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-bg" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-4">
+          <div class="about-img-wrap">
+            <i class="bi bi-person-circle"></i>
+            <span style="font-family:'Noto Sans Thai',sans-serif;font-size:0.8rem;color:var(--muted)">ใส่รูปของคุณที่นี่</span>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="flag-badge">🇬🇧 จากอังกฤษ &nbsp;|&nbsp; 🇹🇭 รักเมืองไทย</div>
+          <div class="section-label">เกี่ยวกับอาจารย์แมตต์</div>
+          <h2 class="section-title">สวัสดีครับ ผม Ajarn Matt</h2>
+          <p class="thai" style="color:var(--muted);font-size:0.97rem;line-height:1.9">
+            ผมเป็นครูสอนภาษาอังกฤษชาวอังกฤษ ที่หลงรักประเทศไทยและภาษาไทยมาหลายปี
+            ผมอ่านและเขียนภาษาไทยได้ ทำให้เข้าใจว่าคนไทยมีปัญหาอะไรในการเรียนภาษาอังกฤษ
+            และสามารถอธิบายให้เข้าใจง่ายในแบบที่คนไทยต้องการได้จริงๆ
+          </p>
+          <p class="thai" style="color:var(--muted);font-size:0.97rem;line-height:1.9">
+            ผมมีประกาศนียบัตร TEFL และสอนกับ Twenix มาหลายปี เชี่ยวชาญด้านภาษาอังกฤษ
+            เพื่อการทำงานและการสนทนาในชีวิตประจำวัน
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-num">5+</div>
+              <div class="stat-label thai">ปีประสบการณ์สอน</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">100+</div>
+              <div class="stat-label thai">นักเรียนไทย</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">⭐ 5.0</div>
+              <div class="stat-label thai">คะแนนรีวิว</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="background:#fff" id="how">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">ขั้นตอนการเรียน</div>
+        <h2 class="section-title">เริ่มเรียนออนไลน์ง่ายมาก</h2>
+        <p class="section-sub mx-auto thai">ไม่ต้องติดตั้งโปรแกรมพิเศษ ใช้แค่ Zoom ก็เรียนได้เลย</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-3 text-center">
+          <div class="why-icon mx-auto mb-3"><i class="bi bi-chat-dots-fill"></i></div>
+          <h6 class="thai fw-bold" style="color:var(--navy)">1. ติดต่อผ่าน LINE</h6>
+          <p class="thai" style="font-size:0.88rem;color:var(--muted)">แชทกับอาจารย์แมตต์บน LINE บอกเป้าหมายและเวลาที่สะดวก</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="why-icon mx-auto mb-3"><i class="bi bi-calendar2-check-fill"></i></div>
+          <h6 class="thai fw-bold" style="color:var(--navy)">2. จองคลาสแรก</h6>
+          <p class="thai" style="font-size:0.88rem;color:var(--muted)">เลือกวันและเวลาที่สะดวก อาจารย์จะส่ง Zoom link ให้ก่อนเรียน</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="why-icon mx-auto mb-3"><i class="bi bi-camera-video-fill"></i></div>
+          <h6 class="thai fw-bold" style="color:var(--navy)">3. เรียนผ่าน Zoom</h6>
+          <p class="thai" style="font-size:0.88rem;color:var(--muted)">กดลิงก์ เข้าห้องเรียน เรียนตัวต่อตัวสบายๆ จากที่บ้าน</p>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="why-icon mx-auto mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+          <h6 class="thai fw-bold" style="color:var(--navy)">4. พัฒนาและก้าวหน้า</h6>
+          <p class="thai" style="font-size:0.88rem;color:var(--muted)">อาจารย์ติดตามพัฒนาการและปรับบทเรียนให้คุณดีขึ้นทุกคลาส</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-bg" id="services">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">คอร์สเรียน</div>
+        <h2 class="section-title" style="color:#fff">เลือกคอร์สที่ใช่สำหรับคุณ</h2>
+        <p class="section-sub mx-auto thai" style="color:rgba(255,255,255,0.6)">สอนตัวต่อตัว ปรับให้เหมาะกับเป้าหมายของคุณโดยเฉพาะ</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon"><i class="bi bi-chat-dots-fill"></i></div>
+            <h5>ภาษาอังกฤษในชีวิตประจำวัน</h5>
+            <p>พูดอังกฤษได้อย่างมั่นใจ เหมาะสำหรับคนที่ต้องสื่อสารกับชาวต่างชาติในชีวิตประจำวัน ท่องเที่ยว หรือทำงาน</p>
+            <span class="price-tag">Conversational English</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon"><i class="bi bi-building"></i></div>
+            <h5>ภาษาอังกฤษเพื่อธุรกิจ</h5>
+            <p>อีเมล ประชุม นำเสนองาน และเจรจาต่อรองเป็นภาษาอังกฤษ เพิ่มโอกาสก้าวหน้าในอาชีพ</p>
+            <span class="price-tag">Business English</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="icon"><i class="bi bi-camera-video-fill"></i></div>
+            <h5>คลาสออนไลน์ตัวต่อตัว</h5>
+            <p>ทุกคอร์สสอนผ่าน Zoom แบบ 1 ต่อ 1 ไม่ต้องเดินทาง เรียนได้ทุกที่ในประเทศไทย ยืดหยุ่นเรื่องเวลา</p>
+            <span class="price-tag">Online via Zoom</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="#contact" class="btn btn-primary-custom thai" style="font-size:1.05rem;padding:0.9rem 2.5rem">
+          สอบถามและจองเรียนได้เลย →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-bg" id="reviews">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-label">รีวิวจากนักเรียน</div>
+        <h2 class="section-title">นักเรียนพูดถึงอาจารย์แมตต์</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"อาจารย์แมตต์สอนเก่งมากค่ะ อธิบายได้เข้าใจง่าย และรู้ว่าคนไทยมักมีปัญหาตรงไหน ตอนนี้พูดอังกฤษกับเจ้านายชาวต่างชาติได้อย่างมั่นใจมากขึ้นเลยค่ะ"</p>
+            <div class="testi-name">นภสร ว.</div>
+            <div class="testi-role thai">ผู้จัดการฝ่ายการตลาด • กรุงเทพฯ</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"ประทับใจมากครับที่อาจารย์อ่านภาษาไทยได้ ทำให้ไม่ต้องกังวลเรื่องสื่อสารไม่รู้เรื่อง เรียนสนุกและได้ใช้งานจริงในที่ทำงานครับ"</p>
+            <div class="testi-name">ธนกร ส.</div>
+            <div class="testi-role thai">วิศวกรซอฟต์แวร์ • เชียงใหม่</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"เรียนกับอาจารย์แมตต์มา 3 เดือน ภาษาอังกฤษดีขึ้นมากเลยค่ะ โดยเฉพาะการคุยกับลูกค้าต่างชาติ แนะนำเลยค่ะ"</p>
+            <div class="testi-name">พิชญา ล.</div>
+            <div class="testi-role thai">ที่ปรึกษาธุรกิจ • กรุงเทพฯ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-bg" id="contact">
+    <div class="container text-center">
+      <h2 style="font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:0.8rem">พร้อมเริ่มเรียนแล้วหรือยัง?</h2>
+      <p class="cta-sub">ติดต่ออาจารย์แมตต์ได้เลย ไม่มีค่าใช้จ่ายในการสอบถาม</p>
+      <div class="d-flex flex-wrap gap-3 justify-content-center">
+        <a href="https://line.me/ti/p/YOUR_LINE_ID" class="btn line-btn">
+          <i class="bi bi-chat-fill"></i> LINE: @ajarnnmatt
+        </a>
+        <a href="mailto:matt@ajarnmatt.com" class="btn btn-cta-white">
+          <i class="bi bi-envelope-fill me-1"></i> ส่งอีเมลหาเรา
+        </a>
+      </div>
+      <p class="mt-4" style="font-family:'Noto Sans Thai',sans-serif;font-size:0.85rem;opacity:0.75">
+        ตอบกลับภายใน 24 ชั่วโมง • เรียนออนไลน์ได้ทั่วประเทศไทย
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-4 mb-2 mb-md-0">
+          <div class="footer-brand">Ajarn Matt</div>
+          <div class="thai" style="font-size:0.8rem;margin-top:0.2rem">เรียนภาษาอังกฤษกับครูชาวอังกฤษ</div>
+        </div>
+        <div class="col-md-4 text-center mb-2 mb-md-0">
+          <span class="thai">© 2025 AjarnMatt.com</span>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="mailto:matt@ajarnmatt.com" class="me-3"><i class="bi bi-envelope-fill"></i></a>
+          <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+</body>
+</html>
